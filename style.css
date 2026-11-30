@@ -483,7 +483,21 @@
 }
 
 #recent-projects .project-grid {
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+}
+
+#recent-projects .project-card {
+  flex: 0 0 calc((100% - 3 * 24px) / 4);
+  scroll-snap-align: start;
+}
+
+#recent-projects .glyph-description {
+  position: fixed;
+  z-index: 50;
 }
 
 .project-card {
@@ -901,6 +915,10 @@
     flex: 0 0 auto;
     width: 220px;
     scroll-snap-align: start;
+  }
+
+  #recent-projects .project-card {
+    flex: 0 0 220px;
   }
 
   .glyph-description {

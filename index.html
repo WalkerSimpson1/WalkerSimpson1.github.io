@@ -39,6 +39,7 @@
         <ul>
               <li id="datasci"><span class="nav-label">Data Science</span>
                 <ul class="dropdown">
+              <li><a href ='https://github.com/WalkerSimpson1/ecommerce-database-design' target="_blank" rel="noopener noreferrer"><span>eBay-style marketplace database in SQLite</span><span class="status-tag status-complete">Complete</span></a></li>
               <li><a href ='https://github.com/WalkerSimpson1/LSE-Data-Science-Project-1' target="_blank" rel="noopener noreferrer"><span>Weekday-Weekend London pollution comparison</span><span class="status-tag status-complete">Complete</span></a></li>
               <li><a href ='https://github.com/WalkerSimpson1/LSE-Data-Science-Project-2' target="_blank" rel="noopener noreferrer"><span>Peak-Offpeak Tube trip-time comparison</span><span class="status-tag status-complete">Complete</span></a></li>
               <li><a href ='https://github.com/WalkerSimpson1/Copy-of-LSE-DS105-Final-Group-Project' target="_blank" rel="noopener noreferrer"><span>IMDB vs Metacritic vs Tomatometer comparison to assess platform trends & biases</span><span class="status-tag status-complete">Complete</span></a></li>
@@ -81,7 +82,7 @@
 </section>
 
           <section class="content-section" id="recent-projects">
-            <h2 class="section-heading">Most Recent Projects</h2>
+            <h2 class="section-heading">Recent Projects</h2>
             <div class="project-grid">
 
               <a class="project-card" href="https://github.com/WalkerSimpson1/ecommerce-database-design" target="_blank" rel="noopener noreferrer">
@@ -280,6 +281,22 @@ mobileNavBackdrop.addEventListener('click', closeMobileNav);
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeMobileNav();
 });
+
+// Recent projects scroll horizontally, which would clip the hover descriptions,
+// so they're positioned against the window instead of the card
+function placeRecentDescription(wrap) {
+  const desc = wrap.querySelector('.glyph-description');
+  if (!desc) return;
+  const r = wrap.getBoundingClientRect();
+  desc.style.top = (r.bottom + 8) + 'px';
+  desc.style.left = (r.left + r.width / 2) + 'px';
+}
+let hoveredRecent = null;
+document.querySelectorAll('#recent-projects .glyph-wrap').forEach(wrap => {
+  wrap.addEventListener('mouseenter', () => { hoveredRecent = wrap; placeRecentDescription(wrap); });
+  wrap.addEventListener('mouseleave', () => { hoveredRecent = null; });
+});
+window.addEventListener('scroll', () => { if (hoveredRecent) placeRecentDescription(hoveredRecent); }, true);
 
 </script>
     <div class="footer">
