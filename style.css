@@ -495,6 +495,15 @@
   scroll-snap-align: start;
 }
 
+#in-progress-projects .project-grid {
+  display: flex;
+  justify-content: center;
+}
+
+#in-progress-projects .project-card {
+  flex: 0 0 calc((100% - 2 * 24px) / 3);
+}
+
 #recent-projects .glyph-description {
   position: fixed;
   z-index: 50;
@@ -917,7 +926,8 @@
     scroll-snap-align: start;
   }
 
-  #recent-projects .project-card {
+  #recent-projects .project-card,
+  #in-progress-projects .project-card {
     flex: 0 0 220px;
   }
 
